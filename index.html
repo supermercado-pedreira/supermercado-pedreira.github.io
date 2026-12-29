@@ -1,76 +1,1309 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta name="viewport" content="width=device-width" />
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <title>Supermercado Pedreira</title>
-    <meta name="description" content="Supermercado Pedreira - sob antiga direção!">
-    <link rel="stylesheet" media="screen" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supermercado Pedreira | Desde 1978 em São Paulo/SP</title>
+  <meta name="description" content="Supermercado Pedreira - sob antiga direção!">
+  <link rel="canonical" href="http://pedreira.com/">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Supermercado Pedreira | Desde 1978 em São Paulo/SP">
+  <meta property="og:description" content="Tradição e atendimento presencial no Balneário São Francisco. Hortifrúti selecionado, estacionamento e horários estendidos.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://pedreira.com/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Supermercado Pedreira">
+
+  <!-- JSON-LD GroceryStore -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GroceryStore",
+    "name": "Supermercado Pedreira",
+    "url": "http://pedreira.com/",
+    "telephone": "+55-11-5560-1292",
+    "email": "atendimento@pedreira.com",
+    "foundingDate": "1978",
+    "sameAs": [
+      "https://www.instagram.com/pedreirasupermercado/"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Estrada do Alvarenga, 2820",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "postalCode": "04474-340",
+      "addressNeighborhood": "Balneário São Francisco",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "08:00",
+        "closes": "22:00"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --red: #FF0000;
+      --red-dark: #B80000;
+      --red-soft: #FFF5F5;
+      --white: #FFFFFF;
+      --ink: #1A1A1A;
+      --muted: #525252;
+      --border: #E5E5E5;
+      --surface: #F9F9F9;
+      --header-h: 72px;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--header-h);
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: var(--red-dark);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(1140px, 92vw);
+      margin-inline: auto;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--red);
+      color: var(--white);
+      padding: 10px 16px;
+      z-index: 2000;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+      border-radius: 8px;
+    }
+
+    /* Header fixo */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      background: var(--white);
+      border-bottom: 3px solid var(--red);
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      background: var(--red);
+      color: var(--white);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      line-height: 1;
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 2px var(--red);
+    }
+
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 165px;
+      object-fit: contain;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      display: block;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-link:hover,
+    .nav-link[aria-current="true"] {
+      background: var(--red-soft);
+      color: var(--red-dark);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-toggle:hover {
+      border-color: var(--red);
+      color: var(--red-dark);
+    }
+
+    /* Hero */
+    .hero {
+      margin-top: var(--header-h);
+      position: relative;
+      min-height: min(76vh, 620px);
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      color: var(--white);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-media picture,
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.55;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(15, 15, 15, 0.5) 0%, rgba(15, 15, 15, 0.65) 55%, rgba(184, 0, 0, 0.35) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 56px 0;
+      max-width: 680px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--red);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 24px;
+      font-size: 1.1rem;
+      color: #F3F3F3;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, background-color 0.2s, border-color 0.2s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      border-color: var(--red);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+      border-color: var(--red-dark);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--white);
+    }
+
+    .btn-secondary:hover {
+      background: #EFEFEF;
+    }
+
+    .btn-outline-red {
+      background: var(--white);
+      color: var(--red-dark);
+      border-color: var(--red);
+    }
+
+    .btn-outline-red:hover {
+      background: var(--red-soft);
+    }
+
+    .notice-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--white);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* Seções */
+    section {
+      padding: 72px 0;
+    }
+
+    section:nth-of-type(even) {
+      background: var(--surface);
+    }
+
+    .section-head {
+      margin-bottom: 32px;
+      max-width: 720px;
+    }
+
+    .section-tag {
+      color: var(--red-dark);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Aviso de loja física */
+    .alert-box {
+      background: var(--red-soft);
+      border-left: 5px solid var(--red);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 22px 0 30px;
+      color: var(--ink);
+    }
+
+    .alert-box strong {
+      color: var(--red-dark);
+    }
+
+    /* Galeria */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-btn {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .gallery-frame {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #ECECEC;
+      position: relative;
+    }
+
+    .gallery-frame picture,
+    .gallery-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-btn:hover .gallery-frame img {
+      transform: scale(1.03);
+    }
+
+    .gallery-caption {
+      padding: 14px 16px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .gallery-caption strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    /* Fallback SVG */
+    .svg-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #FFF5F5 0%, #FFE5E5 100%);
+      color: var(--red-dark);
+      padding: 16px;
+    }
+
+    /* Horários e Mapa */
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+    }
+
+    .hours-table th,
+    .hours-table td {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .hours-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: var(--red-dark);
+    }
+
+    .map-wrap {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-height: 340px;
+      background: #EAEAEA;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      border: 0;
+    }
+
+    /* Diferenciais */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--red);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .transparency-box {
+      margin-top: 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .transparency-section {
+      background: var(--surface);
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .transparency-section .transparency-box {
+      margin-top: 0;
+    }
+
+    /* Talentos & Contato */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #C9C9C9;
+      border-radius: 8px;
+      font: inherit;
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--red-dark);
+      min-height: 1.4em;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .copy-btn {
+      background: var(--white);
+      border: 1px solid var(--red);
+      color: var(--red-dark);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--red-soft);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #141414;
+      color: #E5E5E5;
+      padding: 44px 0 28px;
+      border-top: 4px solid var(--red);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .site-footer h3 {
+      margin: 0 0 10px;
+      color: var(--white);
+      font-size: 1rem;
+    }
+
+    .site-footer ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .site-footer a {
+      color: #FFB3B3;
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-note {
+      font-size: 0.86rem;
+      color: #BDBDBD;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 3000;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-panel {
+      position: relative;
+      max-width: min(960px, 95vw);
+      max-height: 90vh;
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-panel img {
+      max-height: 76vh;
+      width: 100%;
+      object-fit: contain;
+      background: #111;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .lightbox-close {
+      background: var(--red);
+      color: var(--white);
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Responsividade */
+    @media (max-width: 900px) {
+      .gallery-grid,
+      .hours-grid,
+      .two-col,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .nav-list {
+        display: none;
+        position: absolute;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        background: var(--white);
+        border-bottom: 3px solid var(--red);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 4vw 18px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+      }
+
+      .nav-list.is-open {
+        display: flex;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="nonEditable">
-        <div class="mceNonEditable body">
-            <style>
-                body {
-                    text-align: center;
-                    padding: 50px;
-                }
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
 
-                h1 {
-                    font-size: 40px;
-                }
+  <!-- Menu fixo -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand" href="#topo" aria-label="Supermercado Pedreira — Início">
+        <picture>
+          <source srcset="logo-pedreira.webp" type="image/webp">
+          <img
+            class="brand-logo"
+            src="logo-pedreira.png"
+            alt="Logo Supermercado Pedreira"
+            data-logo-fallback="true"
+          >
+        </picture>
+        <span>
+          Supermercado
+          <span class="brand-sub">Desde 1978 • São Paulo/SP</span>
+        </span>
+      </a>
 
-                body {
-                    font: 20px Helvetica, sans-serif;
-                    color: #333;
-                }
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" id="nav-toggle">
+        Menu
+      </button>
 
-                article {
-                    display: block;
-                    text-align: left;
-                    width: 650px;
-                    margin: 0 auto;
-                }
-            </style>
-
-            <article data-content="maintenance_body" class=" mceEditable">
-                <p><img src="data:image/png;base64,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" alt=""></p>
-                <p>&nbsp;</p>
-                <p>&nbsp;</p>
-                <p><strong>Supermercado Pedreira</strong></p>
-                <p>Estrada do Alvarenga, 2820<br>Balneário São Francisco - São Paulo/SP</p>
-                <p><a href="https://goo.gl/maps/FdeTSGWbs2F6KG6j9" target="_blank" rel="noopener">Mapa - Supermercado Pedreira</a></p>
-                <p>&nbsp;</p>
-                <p><strong>Horário de funcionamento</strong></p>
-                <p>
-                    <em>Segunda a sábado, das 08:00 às 22:00</em><br>
-                    <em>Fechado aos domingos</em>
-                </p>
-                <p>&nbsp;</p>
-                <p><strong>Contatos</strong></p>
-                <p>Atendimento a clientes: <a href="mailto:atendimento@pedreira.com">atendimento@pedreira.com</a></p>
-                <p>Telefone: <a href="tel:+551155601292">(11) 5560-1292</a></p>
-                <p>Instagram: <a href="https://www.instagram.com/pedreirasupermercado" target="_blank">@pedreirasupermercado</a></p>
-                <hr style="font-family: Times; font-size: medium;">
-                <p>&nbsp;</p>
-                <h1>Venha nos visitar!</h1>
-                <p>&nbsp;</p>
-                <p>Estamos desde 1978 oferecendo serviços e produtos de qualidade a preços justos, e um atendimento que visa sempre a melhor experiência para o nosso público.</p>
-                <p>&nbsp;</p>
-                <p><em>Importante: não realizamos vendas pela internet.</em></p>
-                <hr style="font-family: Times; font-size: medium;">
-                <p>&nbsp;</p>
-                <h2>Faça parte da nossa equipe</h2>
-                <p>&nbsp;</p>
-                <p>Envie seu currículo pelo e-mail <a href="mailto:talentos@pedreira.com">talentos@pedreira.com</a><br>ou pelo WhatsApp <a href="https://wa.me/5511942778175" target="_blank">(11) 94277-8175</a></p>
-                <p>&nbsp;</p>
-                <p><a href="https://drive.google.com/file/d/1yXJ6U15LTOURUPpwQfXR-LzJvQfpWsSJ/view?usp=drive_link" target="_blank" rel="noopener">Relatório de Transparência e Igualdade Salarial - 2º Semestre 2026</a></p>
-            </article>
-        </div>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-list" id="menu-principal">
+          <li><a class="nav-link" href="#sobre">Sobre</a></li>
+          <li><a class="nav-link" href="#horarios">Horários</a></li>
+          <li><a class="nav-link" href="#diferenciais">Diferenciais</a></li>
+          <li><a class="nav-link" href="#talentos">Talentos</a></li>
+          <li><a class="nav-link" href="#contato">Contato</a></li>
+        </ul>
+      </nav>
     </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. Hero / Fachada -->
+    <section class="hero" id="topo" aria-labelledby="hero-titulo">
+      <div class="hero-media">
+        <picture>
+          <source srcset="fachada.webp" type="image/webp">
+          <img src="fachada.jpeg" alt="Fachada do Supermercado Pedreira em São Paulo com amplo estacionamento e céu azul" fetchpriority="high" decoding="async" data-fallback-title="Fachada — Supermercado Pedreira">
+        </picture>
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <span class="eyebrow">Desde 1978 • Bairro Pedreira</span>
+        <h1 id="hero-titulo">Tradição e qualidade na zona sul de São Paulo.</h1>
+        <p>Loja ampla, hortifrúti selecionado, estacionamento gratuito e equipe atenciosa para as compras do dia a dia.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#horarios">Ver Horários e Endereço</a>
+          <a class="btn btn-secondary" href="#contato">Falar com o Atendimento</a>
+        </div>
+        <div class="notice-pill" role="note">
+          Aviso: <strong>não realizamos vendas pela internet</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Sobre -->
+    <section id="sobre" aria-labelledby="sobre-titulo">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Nossa História</span>
+          <h2 id="sobre-titulo">Sobre o Supermercado Pedreira</h2>
+          <p>Desde 1978, o Pedreira faz parte da rotina das famílias de São Paulo/SP, unindo variedade, preços justos e atendimento presencial acolhedor.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <button class="gallery-btn" type="button" data-lightbox-src="fachada.webp" data-lightbox-fallback="fachada.jpeg" data-lightbox-caption="Fachada do Supermercado Pedreira com estacionamento amplo.">
+              <div class="gallery-frame">
+                <picture>
+                  <source srcset="fachada.webp" type="image/webp">
+                  <img src="fachada.jpeg" alt="Fachada externa do Supermercado Pedreira com letreiro vermelho e pátio de estacionamento" loading="lazy" decoding="async" data-fallback-title="Fachada (fachada.jpeg)">
+                </picture>
+              </div>
+              <div class="gallery-caption">
+                <strong>Fachada e Estacionamento</strong>
+                Acesso prático pela Estrada do Alvarenga.
+              </div>
+            </button>
+          </article>
+
+          <article class="gallery-card">
+            <button class="gallery-btn" type="button" data-lightbox-src="caixas.webp" data-lightbox-fallback="caixas.jpeg" data-lightbox-caption="Área de checkouts, cestas vermelhas e salão de vendas.">
+              <div class="gallery-frame">
+                <picture>
+                  <source srcset="caixas.webp" type="image/webp">
+                  <img src="caixas.jpeg" alt="Salão interno do Supermercado Pedreira com fileira de caixas, cestas vermelhas e faixa Pedreira Voltou" loading="lazy" decoding="async" data-fallback-title="Salão e Caixas (caixas.jpeg)">
+                </picture>
+              </div>
+              <div class="gallery-caption">
+                <strong>Loja e Checkouts</strong>
+                Corredores amplos e filas organizadas.
+              </div>
+            </button>
+          </article>
+
+          <article class="gallery-card">
+            <button class="gallery-btn" type="button" data-lightbox-src="hortifruti.webp" data-lightbox-fallback="hortifruti.jpeg" data-lightbox-caption="Setor de hortifrúti com frutas frescas e expositores organizados.">
+              <div class="gallery-frame">
+                <picture>
+                  <source srcset="hortifruti.webp" type="image/webp">
+                  <img src="hortifruti.jpeg" alt="Seção de hortifrúti do Supermercado Pedreira" width="1200" height="800" loading="lazy" decoding="async" data-fallback-title="Hortifrúti (hortifruti.jpeg)">
+                </picture>
+              </div>
+              <div class="gallery-caption">
+                <strong>Hortifrúti Selecionado</strong>
+                Frutas, legumes e verduras com reposição constante.
+              </div>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Horários -->
+    <section id="horarios" aria-labelledby="horarios-titulo">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Funcionamento e Localização</span>
+          <h2 id="horarios-titulo">Horários de Atendimento</h2>
+          <p>Confira os horários da loja física e planeje sua visita.</p>
+        </div>
+
+        <div class="hours-grid">
+          <div class="card">
+            <h3>Horários da Loja</h3>
+            <table class="hours-table" aria-label="Tabela de horários de funcionamento">
+              <tbody>
+                <tr>
+                  <th scope="row">Segunda a Sábado</th>
+                  <td>08:00 às 22:00</td>
+                </tr>
+                <tr>
+                  <th scope="row">Domingo</th>
+                  <td>Fechado</td>
+                </tr>
+              </tbody>
+            </table>
+            <p><strong>Endereço:</strong><br>
+            Estrada do Alvarenga, 2820 – Balneário São Francisco<br>
+            São Paulo/SP – CEP 04474-340</p>
+            <a class="btn btn-outline-red" href="https://www.google.com/maps/search/?api=1&query=Estrada+do+Alvarenga,+2820,+Sao+Paulo,+SP,+04474-340" target="_blank" rel="noopener noreferrer">
+              Abrir no Google Maps
+            </a>
+          </div>
+
+          <div class="map-wrap">
+            <iframe
+              title="Mapa da localização do Supermercado Pedreira na Estrada do Alvarenga, 2820, São Paulo/SP"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-46.666%2C-23.702%2C-46.642%2C-23.686&layer=mapnik&marker=-23.694%2C-46.654"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Diferenciais -->
+    <section id="diferenciais" aria-labelledby="diferenciais-titulo">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Por que escolher</span>
+          <h2 id="diferenciais-titulo">Diferenciais</h2>
+          <p>Compromisso diário com frescor, conforto e transparência para clientes e colaboradores.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <h3>Açougue de Qualidade</h3>
+            <p>Cortes variados com excelente custo-benefício, preparados com higiene e atenção.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Hortifrúti Selecionado</h3>
+            <p>Expositores abastecidos com frutas, verduras e legumes frescos escolhidos para a mesa da sua família.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Atendimento de Primeira</h3>
+            <p>Equipe experiente e motivada, que faz a diferença.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Loja ampla com estacionamento</h3>
+            <p>Espaço iluminado, corredores confortáveis e estacionamento para facilitar o embarque das compras.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Talentos & 6. Contato -->
+    <section id="talentos" aria-labelledby="talentos-titulo">
+      <div class="container">
+        <div class="two-col">
+          <div class="card">
+            <span class="section-tag">Trabalhe Conosco</span>
+            <h2 id="talentos-titulo">Talentos</h2>
+            <p>Envie seu currículo por e-mail para <strong>talentos@pedreira.com</strong> ou pelo WhatsApp <strong>(11) 94277-8175</strong>. Use o formulário abaixo para gerar uma mensagem pronta.</p>
+
+            <form class="form-grid" id="talentos-form">
+              <div>
+                <label for="nome-candidato">Nome completo</label>
+                <input id="nome-candidato" name="nome" type="text" required placeholder="Seu nome completo">
+              </div>
+              <div>
+                <label for="area-interesse">Área de interesse</label>
+                <select id="area-interesse" name="area">
+                  <option value="Atendimento / Caixa">Atendimento / Caixa</option>
+                  <option value="Hortifrúti">Hortifrúti</option>
+                  <option value="Açougue / Frios">Açougue / Frios</option>
+                  <option value="Padaria / Confeitaria">Padaria / Confeitaria</option>
+                  <option value="Reposição / Estoque">Reposição / Estoque</option>
+                  <option value="Administrativo / Geral">Administrativo / Geral</option>
+                  <option value="Menor Aprendiz">Menor Aprendiz</option>
+                </select>
+              </div>
+              <div>
+                <label for="resumo-candidato">Resumo / Experiência</label>
+                <textarea id="resumo-candidato" name="resumo" rows="3" placeholder="Conte brevemente sua experiência e disponibilidade de horário."></textarea>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="button" id="enviar-whatsapp-talentos">Enviar via WhatsApp</button>
+                <button class="btn btn-outline-red" type="button" id="enviar-email-talentos">Abrir e-mail</button>
+              </div>
+              <div class="status-msg" id="talentos-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="card" id="contato" aria-labelledby="contato-titulo">
+            <span class="section-tag">Canais Oficiais</span>
+            <h2 id="contato-titulo">Contato</h2>
+            <p>Fale com nossa equipe pelos canais oficiais a seguir:</p>
+
+            <ul class="contact-list">
+              <li class="contact-item">
+                <div>
+                  <strong>Atendimento ao Cliente</strong><br>
+                  <a href="mailto:atendimento@pedreira.com">atendimento@pedreira.com</a>
+                </div>
+                <button class="copy-btn" type="button" data-copy="atendimento@pedreira.com">Copiar</button>
+              </li>
+              
+              <li class="contact-item">
+                <div>
+                  <strong>Telefone da Loja</strong><br>
+                  <a href="tel:+551155601292">(11) 5560-1292</a>
+                </div>
+                <button class="copy-btn" type="button" data-copy="(11) 5560-1292">Copiar</button>
+              </li>
+
+              <li class="contact-item">
+                <div>
+                  <strong>Instagram</strong><br>
+                  <a href="https://www.instagram.com/pedreirasupermercado/" target="_blank" rel="noopener noreferrer">@pedreirasupermercado</a>
+                </div>
+                <a class="btn btn-outline-red" href="https://www.instagram.com/pedreirasupermercado/" target="_blank" rel="noopener noreferrer">Visitar</a>
+              </li>
+            </ul>
+            <div class="status-msg" id="contato-status" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparência Institucional (antes do rodapé) -->
+    <section class="transparency-section" aria-label="Transparência Institucional">
+      <div class="container">
+        <div class="transparency-box">
+          <div>
+            <strong>Transparência Institucional</strong><br>
+            <span>Relatório de Transparência e Igualdade Salarial (2º Semestre 2026).</span>
+          </div>
+          <a class="btn btn-outline-red" href="https://drive.google.com/file/d/1yXJ6U15LTOURUPpwQfXR-LzJvQfpWsSJ/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+            Relatório 2º Semestre 2026
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Supermercado Pedreira</h3>
+          <p>Estamos desde 1978 oferecendo serviços e produtos de qualidade a preços justos, e um atendimento que visa sempre a melhor experiência para o nosso público.</p>
+        </div>
+        <div>
+          <h3>Links Rápidos</h3>
+          <ul>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#horarios">Horários</a></li>
+            <li><a href="#diferenciais">Diferenciais</a></li>
+            <li><a href="#talentos">Talentos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Canais</h3>
+          <ul>
+            <li><a href="tel:+551155601292">(11) 5560-1292</a></li>
+            <li><a href="mailto:atendimento@pedreira.com">atendimento@pedreira.com</a></li>
+            <li><a href="https://www.instagram.com/pedreirasupermercado/" target="_blank" rel="noopener noreferrer">@pedreirasupermercado</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <span>Supermercado Pedreira. CNPJ 50.247.022/0001-29</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-panel">
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <button class="lightbox-close" type="button" id="lightbox-close">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Ano atual no rodapé
+      const anoEl = document.getElementById('ano-atual');
+      if (anoEl) anoEl.textContent = String(new Date().getFullYear());
+
+      // Menu hambúrguer mobile
+      const navToggle = document.getElementById('nav-toggle');
+      const navList = document.getElementById('menu-principal');
+      if (navToggle && navList) {
+        navToggle.addEventListener('click', function () {
+          const isOpen = navList.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navList.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            navList.classList.remove('is-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Fallback SVG para o logo do cabeçalho caso logo-pedreira.png / .webp não estejam na pasta
+      const headerLogo = document.querySelector('img[data-logo-fallback="true"]');
+      if (headerLogo) {
+        headerLogo.addEventListener('error', function () {
+          const fallbackLogo = document.createElement('span');
+          fallbackLogo.className = 'brand-badge';
+          fallbackLogo.innerHTML =
+            '<svg width="96" height="22" viewBox="0 0 96 22" role="img" aria-label="Logo Supermercado Pedreira">' +
+            '<rect x="1" y="1" width="94" height="20" rx="4" fill="none" stroke="#FFFFFF" stroke-width="2"/>' +
+            '<text x="48" y="15" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="12" font-weight="800" letter-spacing="0.06em">PEDREIRA</text>' +
+            '</svg>';
+          headerLogo.replaceWith(fallbackLogo);
+        }, { once: true });
+      }
+
+      // Fallback SVG elegante caso as imagens não estejam na pasta
+      document.querySelectorAll('img[data-fallback-title]').forEach(function (img) {
+        img.addEventListener('error', function () {
+          const title = img.getAttribute('data-fallback-title') || 'Supermercado Pedreira';
+          const fallback = document.createElement('div');
+          fallback.className = 'svg-fallback';
+          fallback.innerHTML =
+            '<svg width="100%" height="100%" viewBox="0 0 400 260" role="img" aria-label="' + title + '">' +
+            '<rect x="6" y="6" width="388" height="248" rx="14" fill="#FFF5F5" stroke="#FF0000" stroke-width="2" stroke-dasharray="8 6"/>' +
+            '<rect x="125" y="42" width="150" height="42" rx="8" fill="#FF0000"/>' +
+            '<text x="200" y="70" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="20" font-weight="800">PEDREIRA</text>' +
+            '<text x="200" y="132" text-anchor="middle" fill="#1A1A1A" font-family="system-ui,sans-serif" font-size="16" font-weight="700">' + title + '</text>' +
+            '<text x="200" y="164" text-anchor="middle" fill="#525252" font-family="system-ui,sans-serif" font-size="13">Coloque os arquivos WebP/JPEG na mesma pasta de index.html</text>' +
+            '</svg>';
+          img.replaceWith(fallback);
+        }, { once: true });
+      });
+
+      // Lightbox simples com fallback para .jpeg caso .webp falhe
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxClose = document.getElementById('lightbox-close');
+      let lastFocused = null;
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        lightboxImg.src = '';
+        lightboxImg.removeAttribute('data-fallback');
+        if (lastFocused) lastFocused.focus();
+      }
+
+      lightboxImg.addEventListener('error', function () {
+        const fallbackSrc = lightboxImg.getAttribute('data-fallback');
+        if (fallbackSrc && lightboxImg.src !== fallbackSrc) {
+          lightboxImg.removeAttribute('data-fallback');
+          lightboxImg.src = fallbackSrc;
+        }
+      });
+
+      document.querySelectorAll('.gallery-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          lastFocused = btn;
+          const src = btn.getAttribute('data-lightbox-src') || '';
+          const fallback = btn.getAttribute('data-lightbox-fallback') || '';
+          const caption = btn.getAttribute('data-lightbox-caption') || 'Foto do Supermercado Pedreira';
+          if (fallback) {
+            lightboxImg.setAttribute('data-fallback', fallback);
+          } else {
+            lightboxImg.removeAttribute('data-fallback');
+          }
+          lightboxImg.src = src;
+          lightboxImg.alt = caption;
+          lightboxCaption.textContent = caption;
+          lightbox.classList.add('is-open');
+          lightboxClose.focus();
+        });
+      });
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+      });
+
+      // Formulário de Talentos (WhatsApp / mailto sem backend)
+      const form = document.getElementById('talentos-form');
+      const statusTalentos = document.getElementById('talentos-status');
+
+      function buildMessage() {
+        const nome = document.getElementById('nome-candidato').value.trim();
+        const area = document.getElementById('area-interesse').value;
+        const resumo = document.getElementById('resumo-candidato').value.trim();
+        if (!nome) {
+          statusTalentos.textContent = 'Informe seu nome completo para montar a mensagem.';
+          return null;
+        }
+        return (
+          'Olá, equipe Talentos do Supermercado Pedreira! ' +
+          'Meu nome é ' + nome + ', tenho interesse na área de ' + area + '.' +
+          (resumo ? ' Resumo: ' + resumo : '')
+        );
+      }
+
+      document.getElementById('enviar-whatsapp-talentos').addEventListener('click', function () {
+        const msg = buildMessage();
+        if (!msg) return;
+        const url = 'https://wa.me/5511942778175?text=' + encodeURIComponent(msg);
+        statusTalentos.textContent = 'Mensagem pronta para WhatsApp (11) 94277-8175.';
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('enviar-email-talentos').addEventListener('click', function () {
+        const msg = buildMessage();
+        if (!msg) return;
+        const area = document.getElementById('area-interesse').value;
+        const url =
+          'mailto:talentos@pedreira.com?subject=' +
+          encodeURIComponent('Currículo — ' + area) +
+          '&body=' +
+          encodeURIComponent(msg);
+        statusTalentos.textContent = 'Abrindo cliente de e-mail para talentos@pedreira.com.';
+        window.location.href = url;
+      });
+
+      if (form) {
+        form.addEventListener('submit', function (e) { e.preventDefault(); });
+      }
+
+      // Copiar contato com feedback visual
+      const statusContato = document.getElementById('contato-status');
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const valor = btn.getAttribute('data-copy') || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(valor).then(function () {
+              statusContato.textContent = 'Copiado: ' + valor;
+            }).catch(function () {
+              fallbackCopy(valor);
+            });
+          } else {
+            fallbackCopy(valor);
+          }
+        });
+      });
+
+      function fallbackCopy(valor) {
+        const temp = document.createElement('textarea');
+        temp.value = valor;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'absolute';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          statusContato.textContent = 'Copiado: ' + valor;
+        } catch (err) {
+          statusContato.textContent = 'Não foi possível copiar automaticamente.';
+        }
+        document.body.removeChild(temp);
+      }
+    })();
+  </script>
 </body>
 </html>
