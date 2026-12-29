@@ -166,7 +166,7 @@
     }
 
     .brand-logo {
-      height: 40px;
+      height: 50px;
       width: auto;
       max-width: 165px;
       object-fit: contain;
@@ -376,6 +376,10 @@
       letter-spacing: 0.08em;
       display: block;
       margin-bottom: 6px;
+    }
+
+    .section-tag a {
+      text-decoration-line: none;
     }
 
     .section-head h2 {
@@ -802,12 +806,7 @@
       <a class="brand" href="#topo" aria-label="Supermercado Pedreira — Início">
         <picture>
           <source srcset="logo-pedreira.webp" type="image/webp">
-          <img
-            class="brand-logo"
-            src="logo-pedreira.png"
-            alt="Logo Supermercado Pedreira"
-            data-logo-fallback="true"
-          >
+          <img class="brand-logo" src="logo-pedreira.png" alt="Logo Supermercado Pedreira" data-logo-fallback="true">
         </picture>
         <span>
           Supermercado
@@ -815,9 +814,7 @@
         </span>
       </a>
 
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" id="nav-toggle">
-        Menu
-      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" id="nav-toggle">Menu</button>
 
       <nav aria-label="Navegação principal">
         <ul class="nav-list" id="menu-principal">
@@ -986,7 +983,9 @@
     <section id="posts-instagram" aria-labelledby="instagram-titulo">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">@pedreirasupermercado</span>
+          <span class="section-tag">
+            <a href="https://www.instagram.com/pedreirasupermercado/" target="_blank" rel="noopener noreferrer">@pedreirasupermercado</a>
+          </span>
           <h2 id="diferenciais-titulo">Instagram</h2>
           <p>Confira nossas últimas atualizações. Siga para receber as novidades.</p>
         </div>
@@ -1092,6 +1091,12 @@
         <div>
           <h3>Supermercado Pedreira</h3>
           <p>Estamos desde 1978 oferecendo serviços e produtos de qualidade a preços justos, e um atendimento que visa sempre a melhor experiência para o nosso público.</p>
+          <p>
+            <picture>
+              <source srcset="logo-pedreira.webp" type="image/webp">
+              <img class="brand-logo" src="logo-pedreira.png" alt="Logo Supermercado Pedreira" data-logo-fallback="true">
+            </picture>
+          </p>
         </div>
         <div>
           <h3>Links Rápidos</h3>
